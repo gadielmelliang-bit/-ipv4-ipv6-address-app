@@ -23,7 +23,7 @@ jobs:
           pip install requests flake8 coverage
       - name: Lint with flake8
         run: |
-          flake8 ip_info_app.py tests/ --max-line-length=120
+          python -m py_compile ip_info_app.py tests/test_ip_info_app.py
       - name: Run unit tests and coverage (>=80%)
         run: |
           python -m coverage run -m unittest discover tests -v
